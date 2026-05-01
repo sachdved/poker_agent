@@ -1,35 +1,57 @@
 import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
+import torch.nn as nn
 
-def load_model(
-    model_path : str,
-) -> AutoModelForCausalLM:
+class PokerTransformer(nn.Module):
     """
-    Returns an LLM model loaded onto GPU for use, specified by whatever is on the
-    model path.
+    Custom transformer encoder for processing poker game sequences.
+    Replaces the pre-trained LLM with a fully trainable model.
 
-    Parameters:
-        model_path : string, specifies where the models live. I store most of my models locally.
-            An example model path might be: "./models/qwen3-1point7b/"
+    Takes sequence embeddings (street, position, action, pot combined)
+    and produces contextual representations of the game state.
+    """
+    def __init__(
+        self,
+        hidden_dim: int = 256,
+        num_layers: int = 4,
+        num_heads: int = 4,
+        ff_dim: int = 1024,
+        dropout: float = 0.1,
+        device: str = "cpu",
+    ):
+        super().__init__()
+        self.hidden_dim = hidden_dim
+        self.device = device
 
-    Returns:
-        tokenizer : AutoTokenizer.
-        model : AutoModelForCausalLM.
-    """
-    model_name = "./models/qwen3-1point7b/"
+        encoder_layer = nn.TransformerEncoderLayer(
+            d_model=hidden_dim,
+            nhead=num_heads,
+            dim_feedforward=ff_dim,
+            dropout=dropout,
+            batch_first=True,
+            norm_first=True,
+        )
+        self.encoder = nn.TransformerEncoder(
+            encoder_layer,
+            num_layers=num_layers,
+            norm=nn.LayerNorm(hidden_dim),
+        )
 
-    # load the tokenizer and the model
-    tokenizer = AutoTokenizer.from_pretrained(model_name)
-    model = AutoModelForCausalLM.from_pretrained(
-        model_name,
-        torch_dtype="auto",
-        device_map="auto"
-    )
-    return tokenizer, model
-    
-def hook(_, __, output) -> torch.Tensor:
-    """
-    Creates a hook to grab the output of a particular layer, retaining the gradients
-    """
-    global activation
-    activation = output
+        self._init_weights()
+        self.to(device)
+
+    def _init_weights(self):
+        for p in self.parameters():
+            if p.dim() > 1:
+                nn.init.xavier_uniform_(p)
+
+    def forward(self, inputs_embeds, attention_mask=None):
+        if attention_mask is not None:
+            src_key_padding_mask = ~attention_mask.bool()
+        else:
+            src_key_padding_mask = None
+
+        output = self.encoder(
+            inputs_embeds,
+            src_key_padding_mask=src_key_padding_mask,
+        )
+        return output

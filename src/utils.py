@@ -543,7 +543,7 @@ class PokerActionValidator:
         
         # If all active players are all-in, hand is over (go to showdown)
         if all_in_players is not None:
-            active_and_not_allin = active_players & (~all_in_players)
+            active_and_not_allin = active_players.bool() & (~all_in_players.bool())
             if active_and_not_allin.sum().item() == 0:
                 return True
         
@@ -595,9 +595,9 @@ class PokerActionValidator:
         positions_acted = position_row[action_mask]
         
         # Identify players who can still act (active and not all-in)
-        can_act = active_players.clone()
+        can_act = active_players.bool().clone()
         if all_in_players is not None:
-            can_act = can_act & (~all_in_players)
+            can_act = can_act & (~all_in_players.bool())
         
         num_can_act = can_act.sum().item()
         
@@ -674,9 +674,9 @@ class PokerActionValidator:
             Position index of first to act, or None if no one can act
         """
         # Determine who can act (active and not all-in)
-        can_act = active_players.clone()
+        can_act = active_players.bool().clone()
         if all_in_players is not None:
-            can_act = can_act & (~all_in_players)
+            can_act = can_act & (~all_in_players.bool())
         
         if can_act.sum().item() == 0:
             return None
