@@ -1,0 +1,351 @@
+/home/sachdved/Documents/poker_player/experiments/../src/llm_modules.py:33: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(
+Params per agent: 31,175,184
+Config: steps=20000, rollouts=256, lr=1e-05, grad_clip=1.0, stacks=400
+Checkpoints: ./checkpoints_huh_200bb
+Results CSV: ./results_huh_200bb.csv
+
+
+================================================================================
+Heads-up 200bb training — 20000 steps x 256 rollouts
+Total hands: 5,120,000
+================================================================================
+
+/home/sachdved/Documents/poker_player/experiments/2026-05-03_headsup_holdem_experiment.py:211: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  [np.log(d['bet_probs'][d['sampled_bet_class']] + 1e-8) for _, d in bet_decs],
+Step 00001/20000 (59.6s) | P0: r_avg=  +5.9 r_std= 175.8 fold=25.1% bet=36.3% | P1: r_avg=  -5.9 r_std= 175.8 fold=14.4% bet=41.6% | ent=0.0500 lr=1.00e-05
+  --- Step 1 detail ---
+  P0 hole cards: 9D3C
+  P1 hole cards: 2SAD
+  P0: check=16.2% call=22.4% win=36% avg_win=+140.1 avg_lose=-69.4 grad=1.70 loss=0.20 val_loss=-0.0046
+  P1: check=25.0% call=19.0% win=64% avg_win=+69.4 avg_lose=-140.1 grad=4.11 loss=1.28 val_loss=-0.0035
+  Hands played: 256
+Step 00002/20000 (84.3s) | P0: r_avg= -18.8 r_std= 202.6 fold=16.8% bet=35.7% | P1: r_avg= +18.8 r_std= 202.6 fold=10.1% bet=37.1% | ent=0.0500 lr=1.00e-05
+  --- Step 2 detail ---
+  P0 hole cards: QC3D
+  P1 hole cards: 8CJH
+  P0: check=26.6% call=20.9% win=32% avg_win=+163.1 avg_lose=-106.1 grad=2.59 loss=-0.48 val_loss=-0.0050
+  P1: check=35.4% call=17.4% win=68% avg_win=+106.1 avg_lose=-163.1 grad=3.58 loss=0.94 val_loss=-0.0037
+  Hands played: 512
+Step 00003/20000 (83.0s) | P0: r_avg=  -9.6 r_std= 166.2 fold=18.3% bet=29.1% | P1: r_avg=  +9.6 r_std= 166.2 fold=6.3% bet=34.5% | ent=0.0500 lr=1.00e-05
+  --- Step 3 detail ---
+  P0 hole cards: 6C8D
+  P1 hole cards: 3HAH
+  P0: check=33.5% call=19.1% win=29% avg_win=+135.3 avg_lose=-69.3 grad=2.82 loss=0.58 val_loss=-0.0043
+  P1: check=44.9% call=14.3% win=70% avg_win=+69.3 avg_lose=-135.3 grad=5.23 loss=1.03 val_loss=-0.0033
+  Hands played: 768
+Step 00004/20000 (80.4s) | P0: r_avg= -13.0 r_std= 166.7 fold=19.0% bet=28.6% | P1: r_avg= +13.0 r_std= 166.7 fold=5.7% bet=38.5% | ent=0.0500 lr=1.00e-05
+  --- Step 4 detail ---
+  P0 hole cards: 9H8D
+  P1 hole cards: TS2C
+  P0: check=29.2% call=23.2% win=24% avg_win=+155.1 avg_lose=-67.4 grad=1.72 loss=-0.22 val_loss=-0.0026
+  P1: check=38.7% call=17.0% win=75% avg_win=+67.4 avg_lose=-155.1 grad=4.98 loss=-0.97 val_loss=-0.0023
+  Hands played: 1,024
+Step 00005/20000 (77.9s) | P0: r_avg=  +6.0 r_std= 187.6 fold=21.8% bet=28.6% | P1: r_avg=  -6.0 r_std= 187.6 fold=4.6% bet=34.4% | ent=0.0500 lr=1.00e-05
+  --- Step 5 detail ---
+  P0 hole cards: 4H9C
+  P1 hole cards: 8S8C
+  P0: check=30.5% call=19.1% win=25% avg_win=+225.1 avg_lose=-67.1 grad=1.33 loss=0.17 val_loss=-0.0021
+  P1: check=40.1% call=20.9% win=75% avg_win=+67.1 avg_lose=-225.1 grad=3.92 loss=-0.31 val_loss=-0.0033
+  Hands played: 1,280
+Step 00006/20000 (92.0s) | P0: r_avg=  -7.8 r_std= 197.9 fold=14.1% bet=35.1% | P1: r_avg=  +7.8 r_std= 197.9 fold=4.3% bet=29.6% | ent=0.0500 lr=1.00e-05
+  --- Step 6 detail ---
+  P0 hole cards: 2HJC
+  P1 hole cards: AC8C
+  P0: check=30.6% call=20.2% win=28% avg_win=+196.0 avg_lose=-87.6 grad=2.43 loss=0.04 val_loss=-0.0022
+  P1: check=41.8% call=24.3% win=72% avg_win=+87.6 avg_lose=-196.0 grad=2.97 loss=-0.36 val_loss=-0.0029
+  Hands played: 1,536
+Step 00007/20000 (89.0s) | P0: r_avg=  +2.6 r_std= 215.7 fold=15.3% bet=38.4% | P1: r_avg=  -2.6 r_std= 215.7 fold=3.7% bet=29.3% | ent=0.0500 lr=1.00e-05
+  --- Step 7 detail ---
+  P0 hole cards: 6S8C
+  P1 hole cards: 3SKS
+  P0: check=29.3% call=16.9% win=32% avg_win=+215.5 avg_lose=-98.9 grad=2.21 loss=0.11 val_loss=-0.0030
+  P1: check=36.9% call=30.1% win=67% avg_win=+98.9 avg_lose=-215.5 grad=31.53 loss=3.51 val_loss=-0.0017
+  Hands played: 1,792
+Step 00008/20000 (94.7s) | P0: r_avg= -41.2 r_std= 234.7 fold=10.9% bet=44.5% | P1: r_avg= +41.2 r_std= 234.7 fold=4.5% bet=23.5% | ent=0.0500 lr=1.00e-05
+  --- Step 8 detail ---
+  P0 hole cards: 8C2C
+  P1 hole cards: JHQC
+  P0: check=28.8% call=15.7% win=32% avg_win=+197.0 avg_lose=-151.4 grad=2.83 loss=-0.27 val_loss=-0.0032
+  P1: check=35.8% call=36.3% win=68% avg_win=+151.4 avg_lose=-197.0 grad=6.13 loss=-0.89 val_loss=-0.0014
+  Hands played: 2,048
+Step 00009/20000 (92.5s) | P0: r_avg=  -7.7 r_std= 237.6 fold=14.6% bet=47.7% | P1: r_avg=  +7.7 r_std= 237.6 fold=3.1% bet=22.8% | ent=0.0500 lr=1.00e-05
+  --- Step 9 detail ---
+  P0 hole cards: 4HAC
+  P1 hole cards: 7C9H
+  P0: check=24.4% call=13.4% win=30% avg_win=+257.3 avg_lose=-121.6 grad=2.17 loss=-0.43 val_loss=-0.0034
+  P1: check=32.8% call=41.3% win=70% avg_win=+121.6 avg_lose=-257.3 grad=0.25 loss=0.00 val_loss=-0.0006
+  Hands played: 2,304
+Step 00010/20000 (85.2s) | P0: r_avg= +17.6 r_std= 222.9 fold=18.3% bet=41.2% | P1: r_avg= -17.6 r_std= 222.9 fold=2.2% bet=25.6% | ent=0.0500 lr=1.00e-05
+  --- Step 10 detail ---
+  P0 hole cards: 5D4S
+  P1 hole cards: KHAD
+  P0: check=27.3% call=13.3% win=34% avg_win=+236.9 avg_lose=-95.3 grad=3.00 loss=-0.70 val_loss=-0.0039
+  P1: check=35.2% call=37.0% win=66% avg_win=+95.3 avg_lose=-236.9 grad=4.85 loss=-0.62 val_loss=-0.0006
+  Hands played: 2,560
+Step 00011/20000 (93.7s) | P0: r_avg= -23.8 r_std= 212.3 fold=14.0% bet=44.5% | P1: r_avg= +23.8 r_std= 212.3 fold=3.5% bet=23.8% | ent=0.0500 lr=1.00e-05
+  --- Step 11 detail ---
+  P0 hole cards: 3SKC
+  P1 hole cards: KS2H
+  P0: check=26.7% call=14.8% win=31% avg_win=+179.2 avg_lose=-115.0 grad=2.52 loss=0.42 val_loss=-0.0034
+  P1: check=35.2% call=37.5% win=69% avg_win=+115.0 avg_lose=-179.2 grad=9.37 loss=0.86 val_loss=-0.0008
+  Hands played: 2,816
+Step 00012/20000 (89.2s) | P0: r_avg= -19.6 r_std= 239.1 fold=17.4% bet=43.9% | P1: r_avg= +19.6 r_std= 239.1 fold=2.7% bet=27.0% | ent=0.0500 lr=1.00e-05
+  --- Step 12 detail ---
+  P0 hole cards: 7DKH
+  P1 hole cards: THKS
+  P0: check=26.0% call=12.8% win=28% avg_win=+250.7 avg_lose=-123.3 grad=2.17 loss=0.06 val_loss=-0.0022
+  P1: check=32.4% call=37.9% win=72% avg_win=+123.3 avg_lose=-250.7 grad=3.00 loss=-0.48 val_loss=-0.0007
+  Hands played: 3,072
+Step 00013/20000 (75.9s) | P0: r_avg= -19.2 r_std= 193.1 fold=21.6% bet=40.2% | P1: r_avg= +19.2 r_std= 193.1 fold=1.9% bet=23.6% | ent=0.0500 lr=1.00e-05
+  --- Step 13 detail ---
+  P0 hole cards: AC6H
+  P1 hole cards: TD9D
+  P0: check=26.8% call=11.3% win=21% avg_win=+214.5 avg_lose=-83.2 grad=2.62 loss=-0.01 val_loss=-0.0020
+  P1: check=37.1% call=37.4% win=79% avg_win=+83.2 avg_lose=-214.5 grad=31.42 loss=4.37 val_loss=-0.0007
+  Hands played: 3,328
+Step 00014/20000 (75.6s) | P0: r_avg= -10.6 r_std= 196.5 fold=24.1% bet=40.2% | P1: r_avg= +10.6 r_std= 196.5 fold=1.6% bet=18.0% | ent=0.0500 lr=1.00e-05
+  --- Step 14 detail ---
+  P0 hole cards: QCTH
+  P1 hole cards: 5H2S
+  P0: check=27.5% call=8.3% win=21% avg_win=+239.7 avg_lose=-77.6 grad=1.55 loss=0.41 val_loss=-0.0025
+  P1: check=39.6% call=40.8% win=79% avg_win=+77.6 avg_lose=-239.7 grad=23.78 loss=3.03 val_loss=-0.0006
+  Hands played: 3,584
+Step 00015/20000 (55.6s) | P0: r_avg= -24.6 r_std= 130.8 fold=32.7% bet=31.8% | P1: r_avg= +24.6 r_std= 130.8 fold=1.6% bet=16.9% | ent=0.0500 lr=1.00e-05
+  --- Step 15 detail ---
+  P0 hole cards: 5CTS
+  P1 hole cards: KCKD
+  P0: check=26.7% call=8.8% win=9% avg_win=+176.7 avg_lose=-44.7 grad=2.16 loss=-0.21 val_loss=-0.0016
+  P1: check=45.9% call=35.6% win=91% avg_win=+44.7 avg_lose=-176.7 grad=7.16 loss=-0.89 val_loss=-0.0005
+  Hands played: 3,840
+Step 00016/20000 (50.5s) | P0: r_avg=  -6.0 r_std= 127.2 fold=41.3% bet=23.9% | P1: r_avg=  +6.0 r_std= 127.2 fold=1.3% bet=21.2% | ent=0.0500 lr=1.00e-05
+  --- Step 16 detail ---
+  P0 hole cards: JC6S
+  P1 hole cards: 2SAH
+  P0: check=27.2% call=7.6% win=10% avg_win=+221.9 avg_lose=-31.9 grad=2.13 loss=0.26 val_loss=-0.0015
+  P1: check=49.6% call=28.0% win=89% avg_win=+31.9 avg_lose=-221.9 grad=4.96 loss=0.65 val_loss=-0.0005
+  Hands played: 4,096
+Step 00017/20000 (52.3s) | P0: r_avg= -18.3 r_std= 135.0 fold=40.9% bet=23.4% | P1: r_avg= +18.3 r_std= 135.0 fold=1.3% bet=26.4% | ent=0.0500 lr=1.00e-05
+  --- Step 17 detail ---
+  P0 hole cards: 4C5C
+  P1 hole cards: ACJH
+  P0: check=26.4% call=9.3% win=12% avg_win=+167.2 avg_lose=-42.9 grad=3.71 loss=0.83 val_loss=-0.0018
+  P1: check=44.7% call=27.6% win=88% avg_win=+42.9 avg_lose=-167.2 grad=4.01 loss=-1.07 val_loss=-0.0007
+  Hands played: 4,352
+Step 00018/20000 (51.1s) | P0: r_avg=  -7.1 r_std= 121.8 fold=42.5% bet=23.2% | P1: r_avg=  +7.1 r_std= 121.8 fold=1.2% bet=23.2% | ent=0.0500 lr=1.00e-05
+  --- Step 18 detail ---
+  P0 hole cards: 4S5C
+  P1 hole cards: QS5S
+  P0: check=25.9% call=8.4% win=9% avg_win=+234.3 avg_lose=-31.1 grad=4.08 loss=0.55 val_loss=-0.0023
+  P1: check=44.8% call=30.8% win=91% avg_win=+31.1 avg_lose=-234.3 grad=20.50 loss=-0.21 val_loss=-0.0005
+  Hands played: 4,608
+Step 00019/20000 (50.7s) | P0: r_avg=  +6.5 r_std= 142.0 fold=43.2% bet=18.7% | P1: r_avg=  -6.5 r_std= 142.0 fold=1.0% bet=27.7% | ent=0.0500 lr=1.00e-05
+  --- Step 19 detail ---
+  P0 hole cards: 7STH
+  P1 hole cards: 4CQH
+  P0: check=29.1% call=9.0% win=11% avg_win=+285.4 avg_lose=-29.2 grad=1.93 loss=-0.41 val_loss=-0.0023
+  P1: check=41.2% call=30.1% win=88% avg_win=+29.2 avg_lose=-285.4 grad=17.31 loss=-0.10 val_loss=-0.0004
+  Hands played: 4,864
+Step 00020/20000 (58.4s) | P0: r_avg=  -7.6 r_std= 167.7 fold=34.2% bet=22.5% | P1: r_avg=  +7.6 r_std= 167.7 fold=1.0% bet=33.9% | ent=0.0500 lr=1.00e-05
+  --- Step 20 detail ---
+  P0 hole cards: 8C7C
+  P1 hole cards: 9HJH
+  P0: check=26.8% call=16.5% win=13% avg_win=+283.9 avg_lose=-52.3 grad=2.67 loss=0.14 val_loss=-0.0024
+  P1: check=42.7% call=22.5% win=87% avg_win=+52.3 avg_lose=-283.9 grad=7.18 loss=-0.28 val_loss=-0.0005
+  Hands played: 5,120
+Step 00021/20000 (66.8s) | P0: r_avg=  -4.4 r_std= 168.7 fold=31.3% bet=23.9% | P1: r_avg=  +4.4 r_std= 168.7 fold=0.9% bet=38.7% | ent=0.0500 lr=1.00e-05
+  --- Step 21 detail ---
+  P0 hole cards: QDJD
+  P1 hole cards: 2D6H
+  P0: check=29.5% call=15.2% win=16% avg_win=+254.6 avg_lose=-52.9 grad=0.94 loss=-0.27 val_loss=-0.0034
+  P1: check=39.6% call=20.8% win=84% avg_win=+52.9 avg_lose=-254.6 grad=9.99 loss=0.83 val_loss=-0.0006
+  Hands played: 5,376
+Step 00022/20000 (64.4s) | P0: r_avg=  -9.2 r_std= 173.2 fold=30.1% bet=25.7% | P1: r_avg=  +9.2 r_std= 173.2 fold=1.0% bet=37.0% | ent=0.0500 lr=1.00e-05
+  --- Step 22 detail ---
+  P0 hole cards: KD3H
+  P1 hole cards: 6CKS
+  P0: check=28.1% call=16.0% win=15% avg_win=+256.1 avg_lose=-57.4 grad=2.26 loss=-0.33 val_loss=-0.0034
+  P1: check=37.3% call=24.7% win=84% avg_win=+57.4 avg_lose=-256.1 grad=16.33 loss=-1.39 val_loss=-0.0006
+  Hands played: 5,632
+Step 00023/20000 (56.2s) | P0: r_avg=  +6.7 r_std= 143.5 fold=34.3% bet=24.5% | P1: r_avg=  -6.7 r_std= 143.5 fold=1.1% bet=37.3% | ent=0.0500 lr=1.00e-05
+  --- Step 23 detail ---
+  P0 hole cards: 6C7S
+  P1 hole cards: 2C3C
+  P0: check=26.1% call=15.0% win=15% avg_win=+237.6 avg_lose=-33.5 grad=2.19 loss=0.18 val_loss=-0.0038
+  P1: check=39.7% call=21.9% win=85% avg_win=+33.5 avg_lose=-237.6 grad=8.83 loss=1.02 val_loss=-0.0005
+  Hands played: 5,888
+Step 00024/20000 (69.8s) | P0: r_avg= +10.3 r_std= 203.7 fold=27.0% bet=25.8% | P1: r_avg= -10.3 r_std= 203.7 fold=1.6% bet=38.9% | ent=0.0500 lr=1.00e-05
+  --- Step 24 detail ---
+  P0 hole cards: AH6H
+  P1 hole cards: 8S7S
+  P0: check=29.6% call=17.6% win=21% avg_win=+298.4 avg_lose=-67.7 grad=3.09 loss=0.65 val_loss=-0.0053
+  P1: check=39.2% call=20.2% win=78% avg_win=+67.7 avg_lose=-298.4 grad=7.17 loss=-0.60 val_loss=-0.0006
+  Hands played: 6,144
+Step 00025/20000 (85.1s) | P0: r_avg=  +3.2 r_std= 214.1 fold=17.7% bet=31.3% | P1: r_avg=  -3.2 r_std= 214.1 fold=1.6% bet=32.1% | ent=0.0500 lr=1.00e-05
+  --- Step 25 detail ---
+  P0 hole cards: AC9D
+  P1 hole cards: KD6H
+  P0: check=32.7% call=18.2% win=26% avg_win=+258.7 avg_lose=-88.3 grad=2.95 loss=0.07 val_loss=-0.0076
+  P1: check=42.1% call=24.2% win=73% avg_win=+88.3 avg_lose=-258.7 grad=8.36 loss=1.48 val_loss=-0.0007
+  Hands played: 6,400
+Step 00026/20000 (84.8s) | P0: r_avg= +20.4 r_std= 202.0 fold=14.7% bet=32.7% | P1: r_avg= -20.4 r_std= 202.0 fold=1.5% bet=23.7% | ent=0.0500 lr=1.00e-05
+  --- Step 26 detail ---
+  P0 hole cards: KSJD
+  P1 hole cards: KD6C
+  P0: check=35.2% call=17.4% win=34% avg_win=+207.1 avg_lose=-75.7 grad=1.87 loss=-0.61 val_loss=-0.0085
+  P1: check=48.2% call=26.5% win=66% avg_win=+75.7 avg_lose=-207.1 grad=5.96 loss=-0.50 val_loss=-0.0006
+  Hands played: 6,656
+Step 00027/20000 (110.4s) | P0: r_avg=  +7.1 r_std= 220.2 fold=9.0% bet=35.7% | P1: r_avg=  -7.1 r_std= 220.2 fold=1.6% bet=19.0% | ent=0.0500 lr=1.00e-05
+  --- Step 27 detail ---
+  P0 hole cards: AS2H
+  P1 hole cards: 5H2C
+  P0: check=39.9% call=15.3% win=37% avg_win=+207.0 avg_lose=-111.0 grad=1.51 loss=0.01 val_loss=-0.0084
+  P1: check=50.1% call=29.3% win=62% avg_win=+111.0 avg_lose=-207.0 grad=2.87 loss=0.10 val_loss=-0.0006
+  Hands played: 6,912
+Step 00028/20000 (133.2s) | P0: r_avg= -27.0 r_std= 247.3 fold=6.3% bet=33.5% | P1: r_avg= +27.0 r_std= 247.3 fold=1.3% bet=17.5% | ent=0.0500 lr=1.00e-05
+  --- Step 28 detail ---
+  P0 hole cards: 6SQH
+  P1 hole cards: QSTC
+  P0: check=46.0% call=14.2% win=36% avg_win=+215.0 avg_lose=-168.2 grad=2.87 loss=-0.13 val_loss=-0.0093
+  P1: check=52.9% call=28.3% win=62% avg_win=+168.2 avg_lose=-215.0 grad=5.04 loss=-0.21 val_loss=-0.0007
+  Hands played: 7,168
+Step 00029/20000 (106.9s) | P0: r_avg= -19.9 r_std= 211.2 fold=10.4% bet=34.1% | P1: r_avg= +19.9 r_std= 211.2 fold=1.0% bet=16.3% | ent=0.0500 lr=1.00e-05
+  --- Step 29 detail ---
+  P0 hole cards: KD4C
+  P1 hole cards: KSTS
+  P0: check=41.6% call=13.9% win=29% avg_win=+194.4 avg_lose=-109.9 grad=1.65 loss=0.55 val_loss=-0.0101
+  P1: check=51.9% call=30.8% win=70% avg_win=+109.9 avg_lose=-194.4 grad=14.48 loss=0.32 val_loss=-0.0008
+  Hands played: 7,424
+Step 00030/20000 (101.8s) | P0: r_avg= +19.3 r_std= 209.6 fold=13.4% bet=32.2% | P1: r_avg= -19.3 r_std= 209.6 fold=0.9% bet=17.9% | ent=0.0500 lr=1.00e-05
+  --- Step 30 detail ---
+  P0 hole cards: KSJD
+  P1 hole cards: 5C6H
+  P0: check=42.5% call=11.9% win=34% avg_win=+226.2 avg_lose=-87.4 grad=2.29 loss=-0.30 val_loss=-0.0121
+  P1: check=50.5% call=30.7% win=65% avg_win=+87.4 avg_lose=-226.2 grad=4.33 loss=0.11 val_loss=-0.0010
+  Hands played: 7,680
+Step 00031/20000 (115.0s) | P0: r_avg= -41.4 r_std= 200.6 fold=9.8% bet=31.9% | P1: r_avg= +41.4 r_std= 200.6 fold=0.7% bet=15.2% | ent=0.0500 lr=1.00e-05
+  --- Step 31 detail ---
+  P0 hole cards: 9C9H
+  P1 hole cards: 2HTH
+  P0: check=46.8% call=11.6% win=25% avg_win=+177.5 avg_lose=-116.8 grad=3.76 loss=0.04 val_loss=-0.0091
+  P1: check=54.8% call=29.3% win=73% avg_win=+116.8 avg_lose=-177.5 grad=1.15 loss=-0.08 val_loss=-0.0010
+  Hands played: 7,936
+Step 00032/20000 (103.5s) | P0: r_avg=  +2.1 r_std= 165.2 fold=12.8% bet=30.0% | P1: r_avg=  -2.1 r_std= 165.2 fold=0.6% bet=13.9% | ent=0.0500 lr=1.00e-05
+  --- Step 32 detail ---
+  P0 hole cards: 5CTD
+  P1 hole cards: JSTC
+  P0: check=47.6% call=9.7% win=31% avg_win=+143.1 avg_lose=-63.1 grad=2.36 loss=-0.03 val_loss=-0.0069
+  P1: check=57.8% call=27.8% win=68% avg_win=+63.1 avg_lose=-143.1 grad=3.21 loss=-0.41 val_loss=-0.0007
+  Hands played: 8,192
+Step 00033/20000 (112.9s) | P0: r_avg=  +3.5 r_std= 169.1 fold=10.4% bet=26.4% | P1: r_avg=  -3.5 r_std= 169.1 fold=0.7% bet=11.9% | ent=0.0500 lr=1.00e-05
+  --- Step 33 detail ---
+  P0 hole cards: THTD
+  P1 hole cards: QS3H
+  P0: check=52.8% call=10.4% win=35% avg_win=+137.4 avg_lose=-70.9 grad=2.56 loss=0.11 val_loss=-0.0068
+  P1: check=59.2% call=28.2% win=63% avg_win=+70.9 avg_lose=-137.4 grad=1.64 loss=-0.16 val_loss=-0.0006
+  Hands played: 8,448
+Step 00034/20000 (105.0s) | P0: r_avg=  +0.1 r_std= 158.5 fold=11.1% bet=23.3% | P1: r_avg=  -0.1 r_std= 158.5 fold=0.7% bet=13.3% | ent=0.0500 lr=1.00e-05
+  --- Step 34 detail ---
+  P0 hole cards: 6D6C
+  P1 hole cards: 7D2H
+  P0: check=52.9% call=12.8% win=31% avg_win=+137.0 avg_lose=-64.0 grad=2.46 loss=0.61 val_loss=-0.0087
+  P1: check=62.3% call=23.6% win=66% avg_win=+64.0 avg_lose=-137.0 grad=4.76 loss=-0.19 val_loss=-0.0008
+  Hands played: 8,704
+Step 00035/20000 (127.0s) | P0: r_avg= +26.6 r_std= 204.2 fold=7.4% bet=26.6% | P1: r_avg= -26.6 r_std= 204.2 fold=0.8% bet=14.4% | ent=0.0500 lr=1.00e-05
+  --- Step 35 detail ---
+  P0 hole cards: 6HTH
+  P1 hole cards: 2S9H
+  P0: check=54.2% call=11.8% win=45% avg_win=+178.8 avg_lose=-99.6 grad=3.77 loss=-0.42 val_loss=-0.0140
+  P1: check=60.3% call=24.5% win=54% avg_win=+99.6 avg_lose=-178.8 grad=4.90 loss=0.18 val_loss=-0.0018
+  Hands played: 8,960
+Step 00036/20000 (134.1s) | P0: r_avg= -12.4 r_std= 167.0 fold=5.9% bet=22.2% | P1: r_avg= +12.4 r_std= 167.0 fold=0.8% bet=11.4% | ent=0.0500 lr=1.00e-05
+  --- Step 36 detail ---
+  P0 hole cards: 7H6H
+  P1 hole cards: QD4C
+  P0: check=58.9% call=13.0% win=36% avg_win=+117.1 avg_lose=-85.3 grad=2.20 loss=-0.41 val_loss=-0.0090
+  P1: check=67.4% call=20.5% win=63% avg_win=+85.3 avg_lose=-117.1 grad=4.25 loss=-0.54 val_loss=-0.0025
+  Hands played: 9,216
+Step 00037/20000 (118.3s) | P0: r_avg=  +3.9 r_std= 158.7 fold=9.4% bet=19.4% | P1: r_avg=  -3.9 r_std= 158.7 fold=0.8% bet=13.4% | ent=0.0500 lr=1.00e-05
+  --- Step 37 detail ---
+  P0 hole cards: QH6D
+  P1 hole cards: KHKS
+  P0: check=58.2% call=13.0% win=34% avg_win=+134.5 avg_lose=-64.9 grad=2.77 loss=0.05 val_loss=-0.0094
+  P1: check=64.8% call=20.9% win=64% avg_win=+64.9 avg_lose=-134.5 grad=0.61 loss=-0.29 val_loss=-0.0024
+  Hands played: 9,472
+Step 00038/20000 (126.6s) | P0: r_avg= -10.8 r_std= 177.2 fold=7.5% bet=22.9% | P1: r_avg= +10.8 r_std= 177.2 fold=0.7% bet=12.3% | ent=0.0500 lr=1.00e-05
+  --- Step 38 detail ---
+  P0 hole cards: 8S7H
+  P1 hole cards: TH3S
+  P0: check=58.1% call=11.5% win=37% avg_win=+127.7 avg_lose=-93.1 grad=3.82 loss=-0.49 val_loss=-0.0094
+  P1: check=63.5% call=23.5% win=62% avg_win=+93.1 avg_lose=-127.7 grad=7.06 loss=-0.13 val_loss=-0.0026
+  Hands played: 9,728
+Step 00039/20000 (107.8s) | P0: r_avg=  -7.8 r_std= 168.0 fold=12.4% bet=22.6% | P1: r_avg=  +7.8 r_std= 168.0 fold=0.8% bet=13.9% | ent=0.0500 lr=1.00e-05
+  --- Step 39 detail ---
+  P0 hole cards: 5H5C
+  P1 hole cards: 6D7S
+  P0: check=53.7% call=11.3% win=30% avg_win=+139.9 avg_lose=-73.3 grad=0.90 loss=-0.03 val_loss=-0.0062
+  P1: check=59.8% call=25.5% win=68% avg_win=+73.3 avg_lose=-139.9 grad=5.37 loss=-0.99 val_loss=-0.0027
+  Hands played: 9,984
+Step 00040/20000 (95.0s) | P0: r_avg=  +5.1 r_std= 153.0 fold=15.6% bet=23.5% | P1: r_avg=  -5.1 r_std= 153.0 fold=0.9% bet=14.6% | ent=0.0500 lr=1.00e-05
+  --- Step 40 detail ---
+  P0 hole cards: KC9H
+  P1 hole cards: 3C4S
+  P0: check=50.0% call=11.0% win=27% avg_win=+156.4 avg_lose=-50.7 grad=3.50 loss=0.11 val_loss=-0.0086
+  P1: check=59.4% call=25.1% win=72% avg_win=+50.7 avg_lose=-156.4 grad=4.56 loss=-0.40 val_loss=-0.0018
+  Hands played: 10,240
+Step 00041/20000 (88.6s) | P0: r_avg=  -7.4 r_std= 146.2 fold=15.4% bet=21.1% | P1: r_avg=  +7.4 r_std= 146.2 fold=0.8% bet=12.7% | ent=0.0500 lr=1.00e-05
+  --- Step 41 detail ---
+  P0 hole cards: TS6D
+  P1 hole cards: THKD
+  P0: check=49.3% call=14.1% win=23% avg_win=+140.7 avg_lose=-53.5 grad=1.56 loss=0.12 val_loss=-0.0057
+  P1: check=62.6% call=23.9% win=75% avg_win=+53.5 avg_lose=-140.7 grad=4.45 loss=0.60 val_loss=-0.0013
+  Hands played: 10,496
+Step 00042/20000 (90.0s) | P0: r_avg=  -6.6 r_std= 144.8 fold=17.1% bet=19.1% | P1: r_avg=  +6.6 r_std= 144.8 fold=0.8% bet=12.9% | ent=0.0500 lr=1.00e-05
+  --- Step 42 detail ---
+  P0 hole cards: 3S6H
+  P1 hole cards: 4D8D
+  P0: check=52.0% call=11.8% win=26% avg_win=+120.6 avg_lose=-51.1 grad=1.98 loss=-0.70 val_loss=-0.0057
+  P1: check=63.9% call=22.4% win=74% avg_win=+51.1 avg_lose=-120.6 grad=2.22 loss=-0.25 val_loss=-0.0013
+  Hands played: 10,752
+Step 00043/20000 (82.1s) | P0: r_avg=  +1.1 r_std= 102.6 fold=21.8% bet=15.3% | P1: r_avg=  -1.1 r_std= 102.6 fold=0.4% bet=11.7% | ent=0.0500 lr=1.00e-05
+  --- Step 43 detail ---
+  P0 hole cards: 4H4S
+  P1 hole cards: 2S9H
+  P0: check=52.6% call=10.4% win=20% avg_win=+101.5 avg_lose=-25.1 grad=3.11 loss=-0.13 val_loss=-0.0083
+  P1: check=69.4% call=18.5% win=78% avg_win=+25.1 avg_lose=-101.5 grad=1.69 loss=0.08 val_loss=-0.0010
+  Hands played: 11,008
+Step 00044/20000 (95.8s) | P0: r_avg=  -9.7 r_std= 124.2 fold=15.5% bet=16.6% | P1: r_avg=  +9.7 r_std= 124.2 fold=0.6% bet=11.1% | ent=0.0500 lr=1.00e-05
+  --- Step 44 detail ---
+  P0 hole cards: 2DJC
+  P1 hole cards: THKC
+  P0: check=56.3% call=11.5% win=20% avg_win=+118.3 avg_lose=-42.4 grad=1.87 loss=0.13 val_loss=-0.0075
+  P1: check=69.0% call=19.2% win=80% avg_win=+42.4 avg_lose=-118.3 grad=2.70 loss=0.43 val_loss=-0.0008
+  Hands played: 11,264
+Step 00045/20000 (84.8s) | P0: r_avg=  -1.7 r_std= 114.4 fold=19.7% bet=16.0% | P1: r_avg=  +1.7 r_std= 114.4 fold=0.8% bet=12.5% | ent=0.0500 lr=1.00e-05
+  --- Step 45 detail ---
+  P0 hole cards: 8SJD
+  P1 hole cards: 5HTC
+  P0: check=53.4% call=10.9% win=20% avg_win=+114.3 avg_lose=-32.5 grad=2.87 loss=-0.04 val_loss=-0.0065
+  P1: check=70.2% call=16.6% win=75% avg_win=+32.5 avg_lose=-114.3 grad=2.55 loss=-0.63 val_loss=-0.0005
+  Hands played: 11,520
+Step 00046/20000 (81.3s) | P0: r_avg=  -1.9 r_std= 119.3 fold=20.5% bet=14.9% | P1: r_avg=  +1.9 r_std= 119.3 fold=0.9% bet=14.8% | ent=0.0500 lr=1.00e-05
+  --- Step 46 detail ---
+  P0 hole cards: 9C2D
+  P1 hole cards: 8SKD
+  P0: check=52.5% call=12.1% win=21% avg_win=+112.3 avg_lose=-32.0 grad=8.39 loss=-0.14 val_loss=-0.0071
+  P1: check=69.1% call=15.2% win=79% avg_win=+32.0 avg_lose=-112.3 grad=9.20 loss=1.38 val_loss=-0.0005
+  Hands played: 11,776
+Step 00047/20000 (93.8s) | P0: r_avg=  +5.6 r_std= 118.6 fold=16.3% bet=13.5% | P1: r_avg=  -5.6 r_std= 118.6 fold=0.8% bet=11.5% | ent=0.0500 lr=1.00e-05
+  --- Step 47 detail ---
+  P0 hole cards: 8C5C
+  P1 hole cards: ACKC
+  P0: check=58.0% call=12.2% win=20% avg_win=+139.8 avg_lose=-29.8 grad=1.24 loss=0.39 val_loss=-0.0080
+  P1: check=72.0% call=15.8% win=77% avg_win=+29.8 avg_lose=-139.8 grad=6.54 loss=-0.70 val_loss=-0.0005
+  Hands played: 12,032
+Step 00048/20000 (111.4s) | P0: r_avg= -12.3 r_std= 136.9 fold=11.1% bet=14.5% | P1: r_avg= +12.3 r_std= 136.9 fold=0.6% bet=11.9% | ent=0.0500 lr=1.00e-05
+  --- Step 48 detail ---
+  P0 hole cards: 9HKC
+  P1 hole cards: 6H9S
+  P0: check=61.3% call=13.1% win=26% avg_win=+99.3 avg_lose=-53.8 grad=0.69 loss=-0.49 val_loss=-0.0075
+  P1: check=72.6% call=15.0% win=71% avg_win=+53.8 avg_lose=-99.3 grad=10.23 loss=-0.23 val_loss=-0.0007
+  Hands played: 12,288

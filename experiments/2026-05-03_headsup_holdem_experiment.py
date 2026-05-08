@@ -61,9 +61,9 @@ entropy_end = 0.05
 
 device = "cuda" if torch.cuda.is_available() else "cpu"
 
-checkpoints_dir = os.path.join(os.path.dirname("~/Documents/poker_player/experiments/"), 'checkpoints_huh_200bb')
+checkpoints_dir = os.path.join(os.path.dirname("./"), 'checkpoints_huh_200bb')
 os.makedirs(checkpoints_dir, exist_ok=True)
-results_csv = os.path.join(os.path.dirname("~/Documents/poker_player/experiments/"), 'results_huh_200bb.csv')
+results_csv = os.path.join(os.path.dirname("./"), 'results_huh_200bb.csv')
 
 def build_agent():
     cards = Cards(embedding_dim=feature_dim // 2, device=device)
@@ -144,16 +144,26 @@ def build_hand(deck):
 
 # ─── PPO loss helper ────────────────────────────────────────────────
 def compute_ppo_loss(agent, player_idx, batch_indices, position_masks,
-                     sim_table, sim_street, sim_tpos, sim_action,
-                     sim_pot, sim_active, sim_stack,
-                     decision_log, advantage, clip_eps):
-    """Re-run agent forward on decision points, compute clipped PPO loss."""
+                    sim_table, sim_street, sim_tpos, sim_action,
+                    sim_pot, sim_active, sim_stack,
+                    decision_log, advantage, clip_eps,
+                    value_target=None):
+    """Re-run agent forward on decision points, compute clipped PPO loss.
+
+    Computes loss for both heads:
+      Head 1: action type (fold/check/call/bet) — all decisions
+      Head 2: bet size class — only decisions where action_type == bet
+
+    Also computes a value head loss (for downstream evaluation):
+      Value head predicts pot size won, scaled by starting stack.
+      Not used for policy gradient — trained separately via MSE.
+    """
     if batch_indices.numel() == 0:
-        return None, 0.0, 0.0
+        return None, 0.0, 0.0, 0.0
 
     decs = [d for d in decision_log if d['player'] == player_idx]
     if len(decs) == 0:
-        return None, 0.0, 0.0
+        return None, 0.0, 0.0, 0.0
 
     bidx = batch_indices
     position = sim_table[player_idx][2][bidx]
@@ -165,6 +175,7 @@ def compute_ppo_loss(agent, player_idx, batch_indices, position_masks,
         sim_action[bidx], sim_pot[bidx],
         sim_active[bidx].to(device), sim_stack[bidx].to(device))
 
+    # ── Head 1: action type ──
     logits = out['action_type_logits']
     taken = torch.tensor([d['sampled_type'] for d in decs], device=device)
     masks = torch.stack([d['type_mask'] for d in decs]).to(device)
@@ -187,11 +198,46 @@ def compute_ppo_loss(agent, player_idx, batch_indices, position_masks,
     surr2 = clipped * advantage
     policy_loss = -torch.min(surr1, surr2).mean()
 
+    # ── Head 2: bet size (only decisions where action_type == bet) ──
+    bet_decs = [(i, d) for i, d in enumerate(decs) if d['sampled_type'] == PolicyModel.ACTION_BET]
+    if bet_decs:
+        bet_size_logits = out['bet_size_logits'][:n]
+        for _, d in bet_decs:
+            if d['sampled_type'] != PolicyModel.ACTION_BET:
+                continue
+        bet_taken = torch.tensor([d['sampled_bet_class'] for _, d in bet_decs], device=device)
+        bet_masks = torch.stack([d['bet_size_mask'] for _, d in bet_decs]).to(device)
+        bet_old_lps = torch.tensor(
+            [np.log(d['bet_probs'][d['sampled_bet_class']] + 1e-8) for _, d in bet_decs],
+            device=device
+        )
+        nb = min(len(bet_taken), bet_size_logits.shape[0])
+        bet_taken, bet_masks, bet_old_lps, bet_size_logits = (
+            bet_taken[:nb], bet_masks[:nb], bet_old_lps[:nb], bet_size_logits[:nb]
+        )
+        bet_masked = bet_size_logits.masked_fill(~bet_masks, float('-inf'))
+        bet_new_lps_full = torch.nn.functional.log_softmax(bet_masked, dim=-1)
+        bet_new_lps = bet_new_lps_full[torch.arange(nb, device=device), bet_taken]
+        bet_ratio = torch.exp(bet_new_lps - bet_old_lps.detach())
+        bet_clipped = bet_ratio.clamp(1.0 - clip_eps, 1.0 + clip_eps)
+        bet_surr1 = bet_ratio * advantage
+        bet_surr2 = bet_clipped * advantage
+        policy_loss = policy_loss - torch.min(bet_surr1, bet_surr2).mean()
+
     # Entropy bonus
     probs = torch.softmax(masked, dim=-1)
     entropy = -(probs * torch.log(probs + 1e-8)).sum(dim=-1).mean()
 
-    return policy_loss, entropy, ratio.detach().mean().item()
+    # Value head loss: train value head to predict pot size won, scaled by starting stack.
+    # Used for downstream evaluation only — not for policy gradient decisions.
+    value_pred = out['value_pred'].squeeze(-1)
+    if value_target is not None:
+        # Negative MSE (maximization convention): -(pred - target)^2
+        value_loss = -(value_pred - value_target.to(device)).pow(2).mean()
+    else:
+        value_loss = 0.0
+
+    return policy_loss, entropy, ratio.detach().mean().item(), value_loss.item()
 
 suits = {0:"C", 1:"D", 2:"H", 3:"S"}
 ranks = {
@@ -298,10 +344,10 @@ csv_header = [
     'step', 'time_s',
     'p0_r_avg', 'p0_r_std', 'p0_fold_rate', 'p0_check_rate', 'p0_call_rate',
     'p0_bet_rate', 'p0_win_rate', 'p0_avg_win', 'p0_avg_lose',
-    'p0_grad_norm', 'p0_loss',
+    'p0_grad_norm', 'p0_loss', 'p0_value_loss',
     'p1_r_avg', 'p1_r_std', 'p1_fold_rate', 'p1_check_rate', 'p1_call_rate',
     'p1_bet_rate', 'p1_win_rate', 'p1_avg_win', 'p1_avg_lose',
-    'p1_grad_norm', 'p1_loss',
+    'p1_grad_norm', 'p1_loss', 'p1_value_loss',
     'entropy_coef', 'learning_rate'
 ]
 csv_file_open = open(results_csv, 'a', newline='')
@@ -396,6 +442,7 @@ for step in range(start_step, num_steps):
     # --- PPO gradient updates ---
     grad_norms = {0: 0.0, 1: 0.0}
     losses = {0: 0.0, 1: 0.0}
+    value_losses = {0: 0.0, 1: 0.0}
     ratio_avgs = {0: [], 1: []}
     
 #    for pid in range(num_players):
@@ -450,22 +497,24 @@ for step in range(start_step, num_steps):
                 for hand_idx in batch_idxs:
                     hd = all_hand_data[hand_idx]
         
-                    loss, entropy, ratio = compute_ppo_loss(
+                    loss, entropy, ratio, vloss = compute_ppo_loss(
                         agents[pid], pid,
                         hd['pabi'][pid], hd['pmasks'].get(pid),
                         hd['sim_table'], hd['sim_si'], hd['sim_tpi'],
                         hd['sim_ai'], hd['sim_ps'], hd['sim_ap'], hd['sim_ss'],
                         hd['decision_log'],
                         advantages[pid][hand_idx],
-                        ppo_clip_eps
+                        ppo_clip_eps,
+                        value_target=advantages[pid][hand_idx] / starting_stack,
                     )
-        
+
                     if loss is None:
                         continue
-        
-                    total_loss += (loss - entropy_coef * entropy)
+
+                    total_loss += (loss - entropy_coef * entropy + vloss)
                     count += 1
                     ratio_avgs[pid].append(ratio)
+                    value_losses[pid] += vloss
         
                 if count == 0:
                     continue
@@ -482,6 +531,14 @@ for step in range(start_step, num_steps):
         
                 grad_norms[pid] = float(gn)
                 losses[pid] = total_loss.item()
+
+    # Average value losses across all PPO batches for logging
+    total_vl_count = sum(1 for hd in all_hand_data for pid in range(num_players)
+                         if pid in hd['pmasks'])
+    if total_vl_count > 0:
+        for pid in range(num_players):
+            value_losses[pid] /= max(total_vl_count, 1)
+
     # --- Per-step console output ---
     step_time = time.time() - step_t0
     r0_arr = np.array(step_rewards[0])
@@ -545,10 +602,10 @@ for step in range(start_step, num_steps):
         )
         print(f'  P0: check={p0_cr:.1%} call={p0_ca:.1%} win={p0_wins:.0%} '
               f'avg_win=+{p0_avg_win:.1f} avg_lose={p0_avg_lose:.1f} '
-              f'grad={grad_norms[0]:.2f} loss={losses[0]:.2f}')
+              f'grad={grad_norms[0]:.2f} loss={losses[0]:.2f} val_loss={value_losses[0]:.4f}')
         print(f'  P1: check={p1_cr:.1%} call={p1_ca:.1%} win={p1_wins:.0%} '
               f'avg_win=+{p1_avg_win:.1f} avg_lose={p1_avg_lose:.1f} '
-              f'grad={grad_norms[1]:.2f} loss={losses[1]:.2f}')
+              f'grad={grad_norms[1]:.2f} loss={losses[1]:.2f} val_loss={value_losses[1]:.4f}')
         print(f'  Hands played: {(step + 1) * num_rollouts:,}', flush=True)
 
     # --- CSV logging ---
@@ -557,11 +614,11 @@ for step in range(start_step, num_steps):
         round(r0_arr.mean(), 3), round(r0_arr.std(), 3),
         round(p0_fr, 4), round(p0_cr, 4), round(p0_ca, 4),
         round(p0_br, 4), round(p0_wins, 4), round(p0_avg_win, 3), round(p0_avg_lose, 3),
-        round(grad_norms[0], 4), round(losses[0], 4),
+        round(grad_norms[0], 4), round(losses[0], 4), round(value_losses[0], 4),
         round(r1_arr.mean(), 3), round(r1_arr.std(), 3),
         round(p1_fr, 4), round(p1_cr, 4), round(p1_ca, 4),
         round(p1_br, 4), round(p1_wins, 4), round(p1_avg_win, 3), round(p1_avg_lose, 3),
-        round(grad_norms[1], 4), round(losses[1], 4),
+        round(grad_norms[1], 4), round(losses[1], 4), round(value_losses[1], 4),
         round(entropy_coef, 6), round(learning_rate, 6),
     ])
     csv_file_open.flush()
